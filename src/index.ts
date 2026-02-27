@@ -41,13 +41,7 @@ Object.entries(starwarsTools).forEach(([name, tool]) => {
   // and call the tool handler with the validated arguments.
   starWarsMcpServer.tool(name, tool.description, schemaShape, async (args, extra) => {
     try {
-      console.log(`[Tool] Executing ${name} with args:`, JSON.stringify(args));
-      const startTime = Date.now();
-
       const result = await tool.handler(args as any);
-
-      const duration = Date.now() - startTime;
-      console.log(`[Tool] ${name} completed in ${duration}ms`);
 
       // Return properly formatted response following MCP content format requirements
       return {
@@ -59,7 +53,6 @@ Object.entries(starwarsTools).forEach(([name, tool]) => {
         ],
       };
     } catch (error) {
-      console.error(`[Error] Failed executing ${name}:`, error);
       return {
         content: [
           {
@@ -84,29 +77,11 @@ starWarsMcpServer.tool(
 );
 
 async function main() {
-  console.log("┌───────────────────────────────────────────────────┐");
-  console.log("│ Star Wars MCP Server                     │");
-  console.log("├───────────────────────────────────────────────────┤");
-  console.log("│ ✓ Auto-pagination for complete results            │");
-  console.log("│ ✓ Smart caching (30 min TTL)                      │");
-  console.log("│ ✓ Performance monitoring                          │");
-  console.log("└───────────────────────────────────────────────────┘");
-
-  const toolCount = Object.keys(starwarsTools).length;
-  console.log(`Registered ${toolCount} tools`);
-
   const transport = new StdioServerTransport();
-  console.log("Connecting to transport...");
-
   await starWarsMcpServer.connect(transport);
-  console.log("Star Wars MCP Server running successfully!");
-  console.log("Use tools like get_planets, get_people, etc. with fetchAllPages=true to get all results");
 }
 
 main().catch((err) => {
-  console.error("┌───────────────────────────────────────────────────┐");
-  console.error("│ ERROR: Server failed to start                     │");
-  console.error("└───────────────────────────────────────────────────┘");
   console.error(err);
   process.exit(1);
 });

@@ -1,5 +1,5 @@
 {
-  "name": "@johnpapa/mcp-starwars",
+  "name": "@iflow-mcp/johnpapa-mcp-starwars",
   "version": "1.0.1",
   "description": "Star Wars API MCP Server demo",
   "license": "MIT",
@@ -8,7 +8,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "bin": {
-    "mcp-starwars": "./dist/index.js"
+    "iflow-mcp-johnpapa-mcp-starwars": "./dist/index.js"
   },
   "author": {
     "name": "John Papa",
